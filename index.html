@@ -136,6 +136,9 @@ form{border-radius:0}input,select,textarea{border-radius:2px}
 .steps li::before{font-size:44px;line-height:44px;margin-bottom:6px}.steps li::after{top:14px}.steps p{max-width:none}}
 @media(prefers-reduced-motion:reduce){.steps::after{animation:none;display:none}}
 
+/* mobil: odkazy v hlavicke v druhom riadku; kopirovanie adresy */
+@media(max-width:1000px){header .wrap{flex-wrap:wrap;row-gap:0}header nav{display:flex;order:3;width:100%;justify-content:center;gap:32px;font-size:16px}header nav a{display:flex;align-items:center;min-height:44px}header nav[hidden]{display:none}html{scroll-padding-top:124px}}
+.cp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0;font-weight:600;font-size:17px}.cp span{user-select:all;overflow-wrap:anywhere}.copy{font:inherit;min-height:44px;padding:8px 18px;background:none;border:1px solid currentColor;border-radius:2px;color:inherit;cursor:pointer}
 /* vyber jazyka */
 .lp{position:relative;flex:none}.lp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:#16110f;font:600 13px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.06em;user-select:none}.lp>summary::-webkit-details-marker{display:none}.lp>summary b{font-size:13px;font-weight:600}
 .lpm{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:60;width:320px;max-height:min(66vh,460px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:6px;border-radius:16px;background:#0B0B0C;border:1px solid rgba(255,75,31,.35);box-shadow:0 24px 70px rgba(0,0,0,.45);scrollbar-width:thin;scrollbar-color:#4d4d4d transparent}
@@ -225,6 +228,7 @@ form{border-radius:0}input,select,textarea{border-radius:2px}
 <label>Čo vás zaujalo<select name=a><option>AI destinácie</option><option>Yanify</option><option>AI Horeca</option><option>Všetky appky</option><option>Ešte neviem</option></select></label>
 <label>Správa<textarea name=m rows=4></textarea></label>
 <a class=btn href="mailto:jan@netovapomoc.sk">Pripraviť e-mail</a>
+<p class=cp><span dir=ltr>jan@netovapomoc.sk</span><button type=button class=copy data-mail="jan@netovapomoc.sk" data-ok="Skopírované">Skopírovať adresu</button></p>
 <p class=fine>Po kliknutí sa otvorí váš e-mail s pripravenou správou, stačí ju odoslať.</p></form></div></section>
 
 <footer class=band><div class=wrap><p>Stránka predstavuje projekty. Nie je ponukou cenných papierov ani podielov, výzvou na investovanie ani investičným poradenstvom a nesľubuje výnos. Investícia do firmy v ranej fáze môže znamenať stratu celého vkladu. Údaje platia k 24. 12. 2026. Názov Hrebeň Labs je pracovný.</p></div></footer></main>
@@ -240,6 +244,7 @@ return{fit,draw,cv}});
 const fitAll=()=>nets.forEach(n=>n.fit());fitAll();addEventListener('resize',fitAll);
 let last=0;const loop=t=>{if(t-last>33){last=t;nets.forEach(n=>{if(n.cv.offsetParent&&scrollY<innerHeight*1.2)n.draw(t)})}if(!rm)requestAnimationFrame(loop)};requestAnimationFrame(loop);
 q('form').forEach(f=>{const a=f.querySelector('a.btn'),up=()=>{const v=n=>f.elements[n].value.trim();a.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(f.dataset.subj+': '+v('a'))+'&body='+encodeURIComponent(v('m')+'\n\n'+v('n')+'\n'+v('e'))};f.addEventListener('input',up);up();a.addEventListener('click',e=>{if(!f.reportValidity())e.preventDefault()});f.addEventListener('submit',e=>{e.preventDefault();a.click()})});
+q('.copy').forEach(b=>b.addEventListener('click',()=>{const ok=()=>b.textContent=b.dataset.ok,sel=()=>getSelection().selectAllChildren(b.previousElementSibling);navigator.clipboard?navigator.clipboard.writeText(b.dataset.mail).then(ok,sel):sel()}));
 const lp=g('lp');q('a[data-l]',lp).forEach(a=>{if(location.hostname==='investori.mintyrobot.com')a.setAttribute('href',a.getAttribute('href').replace(/index\.html$/,'')||'./');a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.l)}catch(_){}})});addEventListener('click',e=>{if(!lp.contains(e.target))lp.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&lp.open){lp.open=false;lp.querySelector('summary').focus()}});q('.tb').forEach(b=>{const t=q('.tl button',b),p=q('.tp',b);b.classList.add('js');b.querySelector('.tl').setAttribute('role','tablist');const go=i=>{t.forEach((e,k)=>e.setAttribute('aria-selected',k===i));p.forEach((e,k)=>e.classList.toggle('on',k===i))};t.forEach((e,i)=>{e.setAttribute('role','tab');e.tabIndex=0;e.onclick=()=>go(i);e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go(i)}}});go(0)});
 q('canvas.sys').forEach(c=>{const x=c.getContext('2d'),K=.42,RO=-.2,R=[.46,.34,.21],SP=[.05,.08,.13],PH=[.6,3.6,5.2],NM=['AI destinácie','Yanify','AI Horeca'];
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);

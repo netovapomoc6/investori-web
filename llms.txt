@@ -5,7 +5,7 @@
 ## Apps
 - AI destinácie: The traveller enters a place, dates and interests. AI builds each day around their profile and the weather, for up to 60 days, from 6,939 places the founder verified by hand and refined using reviews, adding further attractions verified and kept up to date by AI where needed.
 - Yanify: AI marketing and AI automation by subscription, meant to replace a marketing agency and administrative work for a small business. The business gets ready-made automations: posts and articles, search visibility, payment requests, reminders, quotes and website chat. A website on its own domain is just the foundation, which AI builds and then looks after.
-- AI Horeca: The owner sends a photo of the daily menu, or photos of the dishes too. AI prepares copy and images and, after one-click approval, runs Facebook and Instagram ads to people within 1 km, or across the whole city for the à la carte menu. It also sends regular guests an email and an app notification. It all lands just before lunch, when people are already hungry.
+- Menutelino: The owner sends a photo of the daily menu, or photos of the dishes too. AI prepares copy and images and, after one-click approval, runs Facebook and Instagram ads to people within 1 km, or across the whole city for the à la carte menu. It also sends regular guests an email and an app notification. It all lands just before lunch, when people are already hungry.
 
 ## Contact
 - jan@netovapomoc.sk
